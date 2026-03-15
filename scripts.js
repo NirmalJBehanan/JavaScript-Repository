@@ -2,69 +2,74 @@
 
 const check =(num1) =>{
     if(num1%2 === 0){
-        console.log(num1 +" is an even number");
+        return "Even";
     }
     else{
-        console.log(num1+" is odd number");
+        return "Odd";
     }
 }
-check(4);
+console.log(check(4));
+
+
 
 //2) Result Evaluator — Pass or Fail
 
 function evaluateResult(num){
  if(num>=0 && num<=100){
         if(num>=50){
-        console.log("Pass");
+        return "Pass";
         }
         else{
-            console.log("Fail");
+            return "Fail";
         }
  }
     else{
-        console.log("Invalid mark");
+        console.log("Invalid marks");
+        return null;
     }
 
 }
 
-evaluateResult(120);
-
+console.log(evaluateResult(130));
+ 
 //3) Maximum Finder — Largest of Three Numbers
 
-const findMax=(a,b,c) =>{
-    if(a>b){
-        if(a>c){
-            console.log(a +" is greater");
-            
+const findMax = (a, b, c) => {
+
+    if(a >= b){
+        if(a >= c){
+            return a;
         }
         else{
-            console.log(c +" is greater");
+            return c;
         }
     }
     else{
-        if(b>c){
-            console.log(b +"  is greater");
+        if(b >= c){
+            return b;
         }
         else{
-            console.log(c +" is greater");
+            return c;
         }
     }
 }
 
-findMax(1,3,4)
+console.log(findMax(3,3,1));
 
 //4) Accumulator — Sum from 1 to N
 
 function sumToN(num)
 {
-    let z=0;
-    for(let i=0;i<=num;i++){
-        z=i+z;
+    let z = 0;
+
+    for(let i = 1; i <= num; i++){
+        z = z + i;
     }
-    console.log(z);
-    
+
+    return z;
 }
-sumToN(10)
+
+console.log(sumToN(10));
 
 //5) Multiplication Table Generator
 
@@ -79,6 +84,11 @@ printTable(4)
 //6) Digit Counter — Number Length Finder
 
 function countDigits(num){
+
+    if(num === 0){
+        return 1;
+    }
+
     let k = 0;
 
     while(num > 0){
@@ -86,77 +96,73 @@ function countDigits(num){
         num = parseInt(num / 10);
     }
 
-    console.log(k);
+    return k;
 }
 
-countDigits(1234);
+console.log(countDigits(1234));
 
 // 7) Number Reverser
 
 function reverseNumber(num){
   
     let z;
-    let reverse=0;
+    let reverse = 0;
+
     while(num > 0){
-        z=num%10;
-        reverse=reverse*10+z;
-        num = parseInt(num / 10);        
+        z = num % 10;
+        reverse = reverse * 10 + z;
+        num = parseInt(num / 10);
     }
-    console.log(reverse);
-    
+
+    return reverse;
 }
 
-reverseNumber(1234);
+console.log(reverseNumber(1234));
 
 //8) Factorial Engine
 
 function factorial(num){
-    let fact=1;
-  for(let i=num;i>0;i--){
-    fact= fact*i;
+    let fact = 1;
 
-  }
-  console.log(fact);
-  
+    for(let i = num; i > 0; i--){
+        fact = fact * i;
+    }
+
+    return fact;
 }
-factorial(5)
+
+console.log(factorial(5));
 
 //9) Prime Validator
 
 function isPrime(num){
-    let r = 0;
 
-    if(num >= 2){
-        for(let i = 2; i < num; i++){
-            if(num % i === 0){
-                r = r + 1;
-            }
-        }
+    if(num < 2){
+        return false;
+    }
 
-        if(r === 0){
-            console.log("its a prime number");
-        }
-        else{
-            console.log("its not a prime number");
+    for(let i = 2; i < num; i++){
+        if(num % i === 0){
+            return false;
         }
     }
-    else{
-        console.log("0 and 1 neither prime nor composite.");
-    }
+
+    return true;
 }
 
-isPrime(1);
+console.log(isPrime(7));
 
 //10) Pattern Builder — Star Triangle
 
-function star(num){
+function printPattern(num){
     
-    for(let i=1;i<=num;i++){
+    for(let i = 1; i <= num; i++){
         let row = "";
-        for(let j=1;j<=i;j++){
-            row = row + "*"
+        for(let j = 1; j <= i; j++){
+            row = row + "*";
         }
-        console.log(row)
+        console.log(row);
     }
 }
-star(5)
+
+printPattern(5);
